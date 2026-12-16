@@ -30,6 +30,10 @@
   services.fprintd.tod.enable = true;
   services.fprintd.tod.driver = pkgs.libfprint-2-tod1-goodix;
 
+  # kmscon for utf8
+  services.kmscon.enable = true;
+  services.kmscon.config.hwaccel = true;
+
   networking.hostName = "pokeyoga"; # Define your hostname.
   networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
