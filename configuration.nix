@@ -35,7 +35,7 @@
   services.kmscon.config.hwaccel = true;
 
   networking.hostName = "pokeyoga"; # Define your hostname.
-  networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
+  # networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -43,16 +43,13 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
-  # services.mihomo = {
-  #   enable = true;
-  #   tunMode = true;
-  #   webui = pkgs.metacubexd;
-  #   configFile = "/etc/akua.yaml";
-  # };
-  # networking.firewall = {
-  #   enable = false;
-  #   trustedInterfaces = [ "tunrouted" ];
-  # };
+  services.geph.manager.enable = true;
+  systemd.services.geph-manager.path = [ pkgs.iproute2 ];
+  networking.firewall = {
+    enable = true;
+    trustedInterfaces = [ "tunrouted" ];
+    checkReversePath = "loose";
+  };
 
   # mirror providers
   # nix.settings.substituters = [
@@ -189,6 +186,7 @@
     adwaita-qt6
     morewaita-icon-theme
     # sys utils
+    gephgui-wry
     wget
     gitui
     vesktop
